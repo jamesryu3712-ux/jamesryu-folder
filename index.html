@@ -54,7 +54,7 @@ a{color:inherit}
 
 /* 첫 화면 */
 .hero{padding:20px 0 40px}
-.hero .wrap{display:grid;grid-template-areas:"status" "title" "oven" "sig" "lede";gap:16px}
+.hero .wrap{display:grid;grid-template-areas:"status" "title" "oven" "sig" "pick" "lede";gap:16px}
 .status{grid-area:status;display:flex;align-items:center;gap:12px}
 .status strong{display:block;font-size:18px;line-height:1.4}
 .status small{display:block;font-size:16px;color:var(--ink-2);line-height:1.4}
@@ -72,6 +72,11 @@ a{color:inherit}
 .sig h2{font-size:28px;font-weight:900}
 .sig p{font-size:16px;color:var(--ink-2)}
 .sig .price{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1;color:var(--crust);white-space:nowrap}
+.pick{grid-area:pick;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.pick .btn{cursor:pointer;font-family:inherit}
+.pick-out{min-height:44px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pick-out b{font-family:var(--serif);font-weight:900;font-size:22px}
+.pick-out span{font-weight:700;color:var(--crust);font-size:18px;white-space:nowrap}
 .lede{grid-area:lede;color:var(--ink-2);max-width:30em}
 
 /* 아래 정보 */
@@ -131,8 +136,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .hero{padding:48px 0 72px}
   .hero .wrap{
     grid-template-columns:1fr 1.05fr;
-    grid-template-areas:"status oven" "title oven" "sig oven" "lede oven";
-    grid-template-rows:auto auto auto 1fr;
+    grid-template-areas:"status oven" "title oven" "sig oven" "pick oven" "lede oven";
+    grid-template-rows:auto auto auto auto 1fr;
     column-gap:64px;row-gap:24px;align-items:start;
   }
   .oven-art{align-self:center}
@@ -246,6 +251,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
           <p>대표 빵 · 반 덩이 4,000원</p>
         </div>
         <p class="price">7,500원</p>
+      </div>
+
+      <div class="pick">
+        <button class="btn fill" type="button" id="pickBtn">오늘 뭐 먹지?</button>
+        <p class="pick-out" id="pickOut" aria-live="polite"></p>
       </div>
 
       <p class="lede">전날 저녁에 반죽해 12시간 숙성하고, 사장님이 새벽 4시에 나와 굽기 시작합니다. 첫 빵은 아침 7시 30분에 나와요.</p>
@@ -412,6 +422,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   }
   hero.classList.toggle('is-lit',lit);
   hero.classList.toggle('is-dark',!lit);
+
+  // 오늘 뭐 먹지? : 가게정보.md의 메뉴 4가지 중 하나, 연달아 같은 빵은 나오지 않음
+  var MENU=[['통밀 깜빠뉴','7,500원'],['호밀 무화과 빵','6,500원'],['우유 식빵','6,000원'],['올리브 치아바타','4,500원']];
+  var last=-1, pickBtn=document.getElementById('pickBtn'), pickOut=document.getElementById('pickOut');
+  pickBtn.addEventListener('click',function(){
+    var i;
+    do{i=Math.floor(Math.random()*MENU.length)}while(i===last);
+    last=i;
+    pickOut.innerHTML='<b></b><span></span>';
+    pickOut.firstChild.textContent=MENU[i][0];
+    pickOut.lastChild.textContent=MENU[i][1];
+  });
 
   document.querySelectorAll('#hoursList li').forEach(function(li){
     if(li.dataset.days.split(',').indexOf(String(d))>-1){
