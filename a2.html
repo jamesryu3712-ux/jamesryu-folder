@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀담 | 망원동 4평 빵집</title>
+<meta name="description" content="망원동 골목의 4평 빵집 밀담. 사장님이 새벽 4시에 혼자 반죽하고, 12시간 숙성한 통밀 깜빠뉴를 아침 7시부터 팝니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2421; --paper:#eceeea; --crust:#9a4f22; --crust-dk:#7a3b16; --green:#3c5a48;
+    --line:#c9cec8; --muted:#4a524d; --white:#fafbf9;
+    --serif:"Noto Serif KR","Batang",serif; --sans:"Noto Sans KR","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:var(--sans);font-size:17px;line-height:1.75;color:var(--ink);background:var(--paper);word-break:keep-all;padding-bottom:76px}
+  h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.3;letter-spacing:-.02em}
+  ul,ol{list-style:none}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+  .logo{font-family:var(--serif);font-weight:900;font-size:1.4rem;text-decoration:none;min-height:48px;display:flex;align-items:center}
+  nav{display:flex}
+  nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;font-weight:500}
+  nav a:hover{color:var(--crust)}
+
+  /* 첫 화면 */
+  .hero{padding:40px 0 56px;overflow:hidden}
+  .hero .wrap{display:grid;gap:28px;align-items:center}
+  .hero h1{font-size:clamp(2.2rem,8.4vw,4rem);max-width:9em}
+  .hero p{margin-top:18px;max-width:28em;color:var(--muted);font-size:1.1rem}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:4px;background:var(--crust);color:var(--white);font-weight:700;font-size:1.05rem;text-decoration:none;border:2px solid var(--crust)}
+  .btn:hover{background:var(--crust-dk);border-color:var(--crust-dk)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--white)}
+  .loaf{width:100%;max-width:560px;height:auto;justify-self:end}
+  .status{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:700;font-size:1rem}
+  .status i{width:10px;height:10px;border-radius:50%;background:#8b928d}
+  .status.open i{background:var(--green)}
+
+  section{padding:64px 0}
+  h2{font-size:1.9rem;margin-bottom:28px}
+
+  /* 소개 */
+  .story .grid{display:grid;gap:32px}
+  .story .lead{max-width:30em;font-size:1.1rem}
+  .story .lead p+p{margin-top:12px}
+  .day li{display:grid;grid-template-columns:5.2rem 1fr;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line)}
+  .day li:last-child{border-bottom:1px solid var(--line)}
+  .day time{font-family:var(--serif);font-weight:900;font-size:1.35rem;color:var(--crust);line-height:1.5}
+  .day h3{font-size:1.1rem}
+  .day p{grid-column:2;color:var(--muted)}
+
+  /* 메뉴 */
+  .menu-sec{background:var(--ink);color:var(--white)}
+  .menu-sec h2{color:var(--white)}
+  .star{display:grid;gap:8px;padding-bottom:28px;border-bottom:1px solid #4a524d;margin-bottom:8px}
+  .star h3{font-size:clamp(1.9rem,6vw,2.6rem)}
+  .star p{color:#d3d8d3;max-width:32em}
+  .star .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-top:6px;color:#d3d8d3}
+  .price{font-family:var(--serif);font-weight:900;font-size:1.8rem;color:#e9a574}
+  .menu li{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:16px 0;border-bottom:1px solid #3a423d}
+  .menu h3{font-size:1.1rem;font-family:var(--sans);font-weight:700}
+  .menu p{color:#c3c9c3;font-size:1rem}
+  .menu .price{grid-row:1/3;grid-column:2;align-self:center;font-size:1.15rem;font-family:var(--sans);font-weight:700}
+
+  /* 영업시간 */
+  .hours-box{max-width:560px}
+  .hours li{display:flex;justify-content:space-between;gap:16px;padding:14px 12px;border-top:1px solid var(--line);font-size:1.1rem}
+  .hours li:last-child{border-bottom:1px solid var(--line)}
+  .hours li b{font-weight:700;font-variant-numeric:tabular-nums}
+  .hours li.today{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .note{margin-top:18px;max-width:32em;color:var(--muted)}
+
+  /* 오시는 길 */
+  .find{background:var(--green);color:var(--white)}
+  .find h2{color:var(--white)}
+  .find .grid{display:grid;gap:36px}
+  .find dl{display:grid;grid-template-columns:4rem 1fr;gap:12px 16px}
+  .find dt{color:#c6d6cb}
+  .find dd{font-weight:500}
+  .find a{font-weight:700}
+  .find h3{font-size:1.2rem;margin-bottom:12px}
+  .steps{counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;padding:8px 0}
+  .steps li::before{content:counter(s);font-family:var(--serif);font-weight:900;color:#cfe0d4}
+
+  footer{background:var(--ink);color:#b4bab5;padding:24px 0;font-size:.95rem}
+
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px}
+  .callbar .btn{width:100%}
+
+  @media(min-width:860px){
+    body{padding-bottom:0}
+    .callbar{display:none}
+    .hero{padding:72px 0 88px}
+    .hero .wrap{grid-template-columns:1.05fr 1fr;gap:48px}
+    .story .grid{grid-template-columns:1fr 1fr;gap:64px}
+    .find .grid{grid-template-columns:1fr 1fr;gap:64px}
+    section{padding:88px 0}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">밀담</a>
+    <nav aria-label="주 메뉴">
+      <a href="#story">소개</a>
+      <a href="#menu">메뉴</a>
+      <a href="#hours">영업시간</a>
+      <a href="#find">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="status" id="status"><i></i><span>영업 정보를 확인하는 중</span></div>
+        <h1>새벽 4시에 혼자 반죽한 빵, 출근길에 가져가세요</h1>
+        <p>망원동 골목 안 4평 빵집입니다. 12시간 숙성한 통밀 깜빠뉴를 아침 7시부터 팝니다.</p>
+        <div class="actions">
+          <a class="btn" href="tel:020000000">깜빠뉴 예약 전화</a>
+          <a class="btn ghost" href="#find">오시는 길 보기</a>
+        </div>
+      </div>
+      <svg class="loaf" viewBox="0 0 560 420" role="img" aria-label="칼집을 낸 통밀 깜빠뉴">
+        <ellipse cx="280" cy="372" rx="210" ry="22" fill="#1f2421" opacity=".12"/>
+        <path d="M60 250C60 130 160 60 280 60s220 70 220 190c0 70-70 112-220 112S60 320 60 250Z" fill="#9a4f22"/>
+        <path d="M60 250C60 130 160 60 280 60s220 70 220 190c0 70-70 112-220 112S60 320 60 250Z" fill="none" stroke="#7a3b16" stroke-width="6"/>
+        <g fill="none" stroke="#eadbc9" stroke-width="16" stroke-linecap="round">
+          <path d="M170 130c34 40 54 100 58 170"/>
+          <path d="M255 100c24 48 34 110 30 200"/>
+          <path d="M340 110c14 50 8 112-20 190"/>
+          <path d="M415 150c-6 44-28 96-70 140"/>
+        </g>
+        <g fill="#b8733f" opacity=".7">
+          <circle cx="120" cy="230" r="5"/><circle cx="145" cy="290" r="5"/><circle cx="445" cy="235" r="5"/><circle cx="410" cy="310" r="5"/><circle cx="300" cy="330" r="5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section id="story" class="story" style="background:var(--white);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <h2>밀담은 사장님 한 분이 하는 가게입니다</h2>
+      <div class="grid">
+        <div class="lead">
+          <p>가게가 4평이라 앉을 자리는 없고 빵만 있습니다. 반죽, 굽기, 계산까지 모두 사장님 혼자 합니다.</p>
+          <p>혼자 구울 수 있는 만큼만 만들어서, 인기 있는 빵은 일찍 떨어집니다. 하루는 이렇게 흘러갑니다.</p>
+        </div>
+        <ul class="day">
+          <li><time>전날 16시</time><h3>숙성을 시작합니다</h3><p>통밀 반죽을 냉장 발효실에 넣고 12시간을 기다립니다.</p></li>
+          <li><time>04시</time><h3>혼자 반죽을 이어받습니다</h3><p>숙성된 반죽을 꺼내 모양을 잡고 오븐을 달굽니다.</p></li>
+          <li><time>06시 30분</time><h3>깜빠뉴부터 굽습니다</h3><p>겉이 단단해질 때까지 오븐 앞을 떠나지 않습니다.</p></li>
+          <li><time>07시</time><h3>문을 엽니다</h3><p>갓 나온 빵을 진열합니다. 출근 전에 들르는 손님이 가장 많습니다.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-sec">
+    <div class="wrap">
+      <h2>대표 메뉴</h2>
+      <div class="star">
+        <h3>통밀 깜빠뉴</h3>
+        <p>12시간 천천히 숙성해서 신맛은 적고 고소합니다. 겉은 단단하고 속은 촉촉해 하루 지나도 맛있습니다.</p>
+        <div class="meta"><span>하루 30개 한정, 반 개도 팝니다</span><span class="price">7,000원</span></div>
+      </div>
+      <ul class="menu">
+        <li><h3>깜빠뉴 반 개</h3><p>혼자 먹기 좋은 크기, 가방에 넣기도 편합니다.</p><span class="price">3,800원</span></li>
+        <li><h3>우리밀 식빵</h3><p>토스트로 구우면 더 고소합니다.</p><span class="price">5,500원</span></li>
+        <li><h3>호밀 바게트</h3><p>샌드위치용으로 많이 찾으십니다.</p><span class="price">4,200원</span></li>
+        <li><h3>버터 크루아상</h3><p>아침에 가장 먼저 나가는 빵입니다.</p><span class="price">3,800원</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap">
+      <h2>영업시간</h2>
+      <div class="hours-box">
+        <ul class="hours" id="hours-list">
+          <li data-days="1,2,3,4,5"><span>월요일부터 금요일</span><b>07:00 – 14:00</b></li>
+          <li data-days="6"><span>토요일</span><b>08:00 – 13:00</b></li>
+          <li data-days="0"><span>일요일과 공휴일</span><b>쉽니다</b></li>
+        </ul>
+        <p class="note">깜빠뉴는 오전 10시 전에 다 팔리는 날이 많습니다. 출근길에 받아 가시려면 전날까지 전화로 예약해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="find" class="find">
+    <div class="wrap">
+      <h2>오시는 길</h2>
+      <div class="grid">
+        <dl>
+          <dt>주소</dt><dd>서울시 마포구 망원동 ○○길 12, 1층</dd>
+          <dt>전화</dt><dd><a href="tel:020000000">02-000-0000</a></dd>
+          <dt>예약</dt><dd>전날까지 전화로 받습니다</dd>
+        </dl>
+        <div>
+          <h3>망원역에서 걸어오기</h3>
+          <ol class="steps">
+            <li>망원역 2번 출구로 나옵니다.</li>
+            <li>망원시장 방향으로 5분 걷습니다.</li>
+            <li>골목으로 들어가 오른쪽 첫 번째 가게입니다.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 밀담, 망원동 4평 빵집</div></footer>
+
+<div class="callbar"><a class="btn" href="tel:020000000">전화로 예약하기</a></div>
+
+<script>
+  (function(){
+    var now=new Date(), d=now.getDay(), m=now.getHours()*60+now.getMinutes();
+    var spans={1:[420,840],2:[420,840],3:[420,840],4:[420,840],5:[420,840],6:[480,780]};
+    document.querySelectorAll('#hours-list li').forEach(function(li){
+      if(li.dataset.days.split(',').indexOf(String(d))>-1){li.classList.add('today');li.setAttribute('aria-label','오늘')}
+    });
+    var s=document.getElementById('status'), t=s.querySelector('span'), r=spans[d];
+    if(r&&m>=r[0]&&m<r[1]){s.classList.add('open');t.textContent='지금 영업 중입니다'}
+    else if(r&&m<r[0]){t.textContent='오늘 '+(r[0]/60)+'시에 문을 엽니다'}
+    else{t.textContent='오늘은 영업이 끝났습니다'}
+  })();
+</script>
+</body>
+</html>
